@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>中之鉴认证</title>
+    <style>
+        /* CSS Reset */
+        body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, input, button, textarea {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: #f6f6f6; /* 接近截图背景色 */
+            -webkit-text-size-adjust: 100%; /* 防止字体在移动端自动调整大小 */
+            color: #333;
+            font-size: 15px; /* 默认字体大小 */
+        }
+        .container {
+            max-width: 600px; /* 限制最大宽度，模拟手机界面 */
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05); /* 稍微模拟应用界面边缘效果 */
+        }
+
+        /* 顶部导航栏 (蓝色部分) */
+        .top-nav {
+            background-color: #3197ec; /* 截图中的蓝色 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px; /* 常见移动端导航栏高度 */
+            position: relative;
+            z-index: 10;
+        }
+        .top-nav .nav-logo {
+            height: 28px; /* 模拟Logo高度 */
+            width: 28px; /* 模拟Logo宽度 */
+            background-color: white; /* Logo背景白色 */
+            border-radius: 4px; /* 稍微圆角 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px; /* 模拟Logo内部文字 */
+            color: #3197ec;
+            font-weight: bold;
+            overflow: hidden; /* 隐藏超出部分 */
+            margin-right: 8px;
+        }
+        .top-nav .nav-title {
+            color: white;
+            font-size: 17px; /* 标题字体大小 */
+            font-weight: normal; /* 标题字体不加粗 */
+        }
+        /* 中之鉴认证图片 Logo 区域 */
+        .certification-header {
+            background-color: #fff; /* 背景白色 */
+            padding: 15px 20px;
+            text-align: center;
+        }
+        .certification-header .logo-img {
+            display: inline-block;
+            vertical-align: middle;
+            width: 30px; /* 模拟图片 Logo 大小 */
+            height: 30px;
+            background-color: #3197ec; /* 模拟 Logo 背景色 */
+            border-radius: 4px;
+            margin-right: 8px;
+            box-sizing: border-box;
+            line-height: 28px; /* 让文字垂直居中 */
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            overflow: hidden;
+            text-align: center;
+        }
+        .certification-header .logo-text {
+            display: inline-block;
+            vertical-align: middle;
+            color: #333;
+            font-size: 19px; /* 字体大小 */
+            font-weight: normal; /* 不加粗 */
+        }
+
+        /* 查询表单区域 */
+        .search-area {
+            background-color: #fff;
+            padding: 0 20px;
+            padding-top: 10px; /* 上边距 */
+            padding-bottom: 25px; /* 下边距 */
+            border-bottom: 8px solid #f6f6f6; /* 分割线 */
+        }
+        .search-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee; /* 分割线 */
+        }
+        .search-item:last-of-type {
+            border-bottom: none; /* 最后一个没有底边线 */
+        }
+        .search-label {
+            font-size: 15px; /* 字体大小 */
+            color: #333;
+            width: 90px; /* 标签宽度 */
+            flex-shrink: 0;
+        }
+        .search-value {
+            flex: 1;
+            font-size: 15px; /* 字体大小 */
+            color: #333;
+            text-align: left;
+        }
+        .search-value.placeholder-text {
+            color: #a0a0a0; /* 占位符颜色 */
+        }
+        .search-hint {
+            color: #f39800; /* 黄色提示文字 */
+            font-size: 13px; /* 字体大小 */
+            line-height: 1.6;
+            margin-top: 20px;
+            padding: 0 0px; /* 与左右对齐 */
+        }
+        .search-button {
+            background-color: #28a745; /* 绿色按钮 */
+            color: white;
+            font-size: 18px; /* 按钮文字大小 */
+            text-align: center;
+            padding: 12px 0;
+            margin-top: 25px; /* 顶部间距 */
+            border-radius: 6px; /* 圆角 */
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* 结果展示区域 */
+        .result-area {
+            background-color: #fff;
+            padding: 10px 20px;
+            padding-bottom: 40px; /* 底部间距 */
+        }
+        .result-row {
+            display: flex;
+            padding: 8px 0;
+        }
+        .result-label {
+            font-size: 14px; /* 字体大小 */
+            color: #999; /* 浅灰色 */
+            width: 100px; /* 标签宽度 */
+            flex-shrink: 0;
+            line-height: 1.5;
+        }
+        .result-content {
+            flex: 1;
+            font-size: 14px; /* 字体大小 */
+            color: #666; /* 深灰色 */
+            text-align: right;
+            line-height: 1.5;
+        }
+        .result-content.status-active {
+            color: #28a745; /* 绿色状态文字 */
+        }
+        .query-timestamp {
+            text-align: center;
+            font-size: 15px; /* 字体大小 */
+            color: #333;
+            margin-top: 40px;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-nav">
+        <div class="nav-logo">中之鉴</div>
+        <div class="nav-title">中之鉴认证</div>
+    </div>
+
+    <div class="certification-header">
+        <div class="logo-img">中</div> <span class="logo-text">中之鉴认证</span>
+    </div>
+
+    <div class="search-area">
+        <div class="search-item">
+            <div class="search-label">证书编号</div>
+            <div class="search-value">2070025Q10240R2M</div>
+        </div>
+        <div class="search-item">
+            <div class="search-label">注册名称</div>
+            <div class="search-value placeholder-text">深圳市金磁科技有限公司</div>
+        </div>
+        <p class="search-hint">
+            说明：当前页面的查询为证书的最新状态信息，证书号或注册名称必须与国家认监委上报信息的一致。
+        </p>
+        <div class="search-button">查询</div>
+    </div>
+
+    <div class="result-area">
+        <div class="result-row">
+            <div class="result-label">注册名称</div>
+            <div class="result-content">惠州市安可远磁磁器件有限公司</div>
+        </div>
+        <div class="result-row">
+            <div class="result-label">证书号</div>
+            <div class="result-content">2070025Q10240R2M</div>
+        </div>
+        <div class="result-row">
+            <div class="result-label">认证领域</div>
+            <div class="result-content">QMS</div>
+        </div>
+        <div class="result-row">
+            <div class="result-label">证书状态</div>
+            <div class="result-content status-active">有效</div>
+        </div>
+        <div class="result-row">
+            <div class="result-label">获证日期</div>
+            <div class="result-content">2025-06-04</div>
+        </div>
+        <div class="result-row">
+            <div class="result-label">到期日期</div>
+            <div class="result-content">2028-06-08</div>
+        </div>
+        <div class="result-row">
+            <div class="result-label">再认证/换证日期</div>
+            <div class="result-content"></div>
+        </div>
+        <div class="result-row">
+            <div class="result-label">证书范围</div>
+            <div class="result-content">磁性材料及器件的生产和销售</div>
+        </div>
+        <p class="query-timestamp">查询时间：2026-02-04 14:08:26</p>
+    </div>
+</div>
+
+</body>
+</html>
